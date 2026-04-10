@@ -1,0 +1,21 @@
+services:
+  server:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    ports:
+      - "5000:5000"
+    environment:
+      - NODE_ENV=development
+      - Mongo_DB_URI=${Mongo_DB_URI}
+      - JWT_SECRET=${JWT_SECRET}
+      - PORT=5000
+
+  client:
+    build:
+      context: ./client/vite-project
+      dockerfile: Dockerfile
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_API_URL=http://localhost:5000
